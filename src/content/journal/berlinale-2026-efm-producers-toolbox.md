@@ -4,7 +4,7 @@ excerpt: One of 35 producers selected globally for the European Film Market’s 
 date: 2026-02-20
 category: News
 tags: [Berlinale, EFM, Producing]
-cover: ''
+cover: '/media/portrait-bw.jpeg'
 coverAlt: ''
 ---
 

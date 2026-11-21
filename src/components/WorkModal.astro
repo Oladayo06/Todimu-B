@@ -1,0 +1,222 @@
+---
+// One shared pop-up for every Selected Work card.
+// main.ts fills it from the JSON below when a card is clicked.
+import { works } from '../data/site';
+const data = works.map(({ no, title, format, credit, text, image, embed, videoUrl, videoLabel }) => ({
+  no,
+  title,
+  format,
+  credit,
+  text,
+  image,
+  embed: embed ?? '',
+  videoUrl: videoUrl ?? '',
+  videoLabel: videoLabel ?? 'Watch full video',
+}));
+---
+
+<dialog class="wm" data-work-modal aria-labelledby="wm-title">
+  <div class="wm__panel">
+    <div class="wm__media" data-wm-media>
+      <img class="wm__poster" data-wm-poster alt="" hidden />
+      <div class="ph wm__ph" data-wm-ph>[ FRAME GRAB ]</div>
+      <button type="button" class="wm__play" data-wm-play aria-label="Play video" hidden>
+        <svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8z" fill="currentColor" /></svg>
+      </button>
+    </div>
+
+    <div class="wm__body">
+      <p class="wm__meta mono"><span class="accent" data-wm-no></span><span data-wm-format></span></p>
+      <h2 class="wm__title display" id="wm-title" data-wm-title></h2>
+      <p class="wm__credit mono" data-wm-credit></p>
+      <p class="wm__text" data-wm-text></p>
+      <div class="wm__actions">
+        <a class="btn btn--accent" data-wm-link target="_blank" rel="noopener noreferrer" hidden>
+          <span data-wm-link-label>Watch full video</span> <span aria-hidden="true">↗</span>
+        </a>
+        <a class="btn" href="#contact" data-wm-contact>Start a similar project</a>
+      </div>
+    </div>
+
+    <div class="wm__nav mono">
+      <button type="button" data-wm-prev aria-label="Previous project">← Prev</button>
+      <span data-wm-count></span>
+      <button type="button" data-wm-next aria-label="Next project">Next →</button>
+    </div>
+
+    <button type="button" class="wm__close" data-wm-close aria-label="Close">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+    </button>
+  </div>
+  <script type="application/json" data-work-json set:html={JSON.stringify(data)} />
+</dialog>
+
+<style>
+  .wm {
+    width: min(1100px, calc(100vw - 32px));
+    max-width: none;
+    max-height: calc(100dvh - 32px);
+    margin: auto;
+    padding: 0;
+    border: 1px solid var(--line-3);
+    background: var(--bg-2);
+    color: var(--text);
+    overflow: auto;
+  }
+  .wm::backdrop {
+    background: rgba(5, 4, 3, 0.88);
+    backdrop-filter: blur(4px);
+  }
+  .wm[open] {
+    animation: wmIn 0.5s var(--ease);
+  }
+  .wm__panel {
+    position: relative;
+  }
+  .wm__media {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    max-height: 58dvh; /* keeps the title and buttons on screen */
+    width: 100%;
+    background: #000;
+    overflow: hidden;
+  }
+  .wm__poster,
+  .wm__media :global(iframe) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    object-fit: cover;
+  }
+  .wm__ph {
+    position: absolute;
+    inset: 0;
+    align-items: flex-start;
+    justify-content: flex-start;
+  }
+  .wm__ph[hidden],
+  .wm__poster[hidden],
+  .wm__play[hidden],
+  .wm [hidden] {
+    display: none;
+  }
+  .wm__play {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 104px;
+    height: 104px;
+    margin: -52px 0 0 -52px;
+    border-radius: 50%;
+    border: 1px solid var(--accent);
+    background: rgba(10, 9, 8, 0.6);
+    color: var(--accent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition:
+      transform 0.4s var(--ease),
+      background 0.3s,
+      color 0.3s;
+  }
+  .wm__play:hover {
+    transform: scale(1.08);
+    background: var(--accent);
+    color: var(--bg);
+  }
+  .wm__body {
+    padding: 32px clamp(20px, 4vw, 48px) 8px;
+  }
+  .wm__meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin: 0 0 12px;
+    font-size: 11px;
+    color: var(--muted);
+    text-transform: uppercase;
+  }
+  .wm__title {
+    font-size: clamp(36px, 5vw, 64px);
+    line-height: 0.95;
+  }
+  .wm__credit {
+    margin: 12px 0 0;
+    font-size: 12px;
+    color: var(--accent);
+    text-transform: uppercase;
+  }
+  .wm__text {
+    max-width: 680px;
+    margin: 18px 0 0;
+    font-size: 17px;
+    line-height: 1.7;
+    color: var(--text-2);
+  }
+  .wm__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 28px;
+  }
+  .wm__nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-top: 32px;
+    padding: 16px clamp(20px, 4vw, 48px);
+    border-top: 1px solid var(--line-2);
+    font-size: 12px;
+    color: var(--dim);
+  }
+  .wm__nav button {
+    min-height: 44px;
+    padding: 0 6px;
+    border: 0;
+    background: none;
+    color: var(--text-2);
+    font: inherit;
+    text-transform: uppercase;
+  }
+  .wm__nav button:hover {
+    color: var(--accent);
+  }
+  .wm__close {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    z-index: 2;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    border: 1px solid var(--line-4);
+    background: rgba(10, 9, 8, 0.7);
+    color: var(--text);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition:
+      transform 0.4s var(--ease),
+      border-color 0.3s;
+  }
+  .wm__close:hover {
+    transform: rotate(90deg);
+    border-color: var(--accent);
+  }
+  :global(body.modal-open) {
+    overflow: hidden;
+  }
+  @keyframes wmIn {
+    from {
+      opacity: 0;
+      transform: translateY(24px) scale(0.98);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+</style>

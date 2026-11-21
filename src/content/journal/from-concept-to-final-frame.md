@@ -4,7 +4,7 @@ excerpt: Why I work across development, producing, cinematography and the edit �
 date: 2026-01-15
 category: Process
 tags: [Process, Producing, Editing]
-cover: ''
+cover: '/media/journal/concept.jpg'
 coverAlt: ''
 ---
 
@@ -24,4 +24,4 @@ I work across development, writing, producing, directing, cinematography and edi
 
 ## In practice
 
-[Todimu: add one real example from a project — what changed between the script, the shoot and the edit, and how you kept the story on course.]
+<!-- [Todimu: add one real example from a project — what changed between the script, the shoot and the edit, and how you kept the story on course.] -->

@@ -7,6 +7,110 @@ const $$ = <T extends Element = HTMLElement>(sel: string, root: ParentNode = doc
     Array.from(root.querySelectorAll<T>(sel));
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+
+/** Selected Work pop-up: open from a card, play the video inside, prev/next, Esc to close */
+function initWorkModal() {
+    const modal = $<HTMLDialogElement>('[data-work-modal]');
+    const json = $('[data-work-json]');
+    if (!modal || !json) return;
+
+    type W = {
+        no: string;
+        title: string;
+        format: string;
+        credit: string;
+        text: string;
+        image: string;
+        embed: string;
+        videoUrl: string;
+        videoLabel: string;
+    };
+    const works: W[] = JSON.parse(json.textContent || '[]');
+    const media = $('[data-wm-media]', modal)!;
+    const poster = $<HTMLImageElement>('[data-wm-poster]', modal)!;
+    const ph = $('[data-wm-ph]', modal)!;
+    const play = $<HTMLButtonElement>('[data-wm-play]', modal)!;
+    const link = $<HTMLAnchorElement>('[data-wm-link]', modal)!;
+    const set = (key: string, text: string) => ($(`[data-wm-${key}]`, modal)!.textContent = text);
+    let current = 0;
+
+    const removeVideo = () => $('iframe', media)?.remove();
+
+    // Only cards not hidden by the filter take part in prev/next
+    const visible = () =>
+        $$<HTMLButtonElement>('[data-work-open]')
+            .filter((b) => !b.closest('li')?.hidden)
+            .map((b) => Number(b.dataset.workOpen));
+
+    const show = (i: number) => {
+        const w = works[i];
+        if (!w) return;
+        current = i;
+        removeVideo();
+        set('no', w.no);
+        set('format', w.format);
+        set('title', w.title);
+        set('credit', w.credit);
+        set('text', w.text);
+
+        poster.hidden = !w.image;
+        ph.hidden = !!w.image;
+        if (w.image) {
+            poster.src = w.image;
+            poster.alt = `Still from ${w.title}`;
+        }
+        play.hidden = !w.embed;
+
+        link.hidden = !w.videoUrl;
+        if (w.videoUrl) link.href = w.videoUrl;
+        set('link-label', w.videoLabel);
+
+        const list = visible();
+        set('count', `${list.indexOf(i) + 1} / ${list.length}`);
+    };
+
+    const step = (dir: 1 | -1) => {
+        const list = visible();
+        const pos = list.indexOf(current);
+        show(list[(pos + dir + list.length) % list.length]);
+    };
+
+    play.addEventListener('click', () => {
+        const src = works[current]?.embed;
+        if (!src || !/^https:\/\//.test(src)) return;
+        const iframe = document.createElement('iframe');
+        iframe.src = `${src}${src.includes('?') ? '&' : '?'}autoplay=1`;
+        iframe.title = `${works[current].title} — video`;
+        iframe.allow = 'autoplay; fullscreen; picture-in-picture; encrypted-media';
+        iframe.allowFullscreen = true;
+        media.appendChild(iframe);
+        play.hidden = true;
+    });
+
+    $$<HTMLButtonElement>('[data-work-open]').forEach((btn) =>
+        btn.addEventListener('click', () => {
+            show(Number(btn.dataset.workOpen));
+            modal.showModal();
+            document.body.classList.add('modal-open');
+        }),
+    );
+
+    $('[data-wm-prev]', modal)?.addEventListener('click', () => step(-1));
+    $('[data-wm-next]', modal)?.addEventListener('click', () => step(1));
+    $('[data-wm-close]', modal)?.addEventListener('click', () => modal.close());
+    $('[data-wm-contact]', modal)?.addEventListener('click', () => modal.close());
+    modal.addEventListener('click', (e) => e.target === modal && modal.close()); // click outside the panel
+    modal.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight') step(1);
+        if (e.key === 'ArrowLeft') step(-1);
+    });
+    // Esc, the close button and clicking outside all end here: stop the video
+    modal.addEventListener('close', () => {
+        removeVideo();
+        document.body.classList.remove('modal-open');
+    });
+}
+
 /** Fade-up anything with data-reveal as it enters the screen */
 function initReveals() {
     const items = $$('[data-reveal]');
@@ -201,6 +305,7 @@ initReveals();
 initMenu();
 initActiveNav();
 initFilters();
+initWorkModal();
 initReel();
 initTimecode();
 initForm();

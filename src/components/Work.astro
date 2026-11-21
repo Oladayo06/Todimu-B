@@ -1,6 +1,7 @@
 ---
 import { works, workIntro, filters } from '../data/site';
 import Media from './Media.astro';
+import WorkModal from './WorkModal.astro';
 // Only show filters that have at least one project
 const used = filters.filter((f) => f === 'All' || works.some((w) => w.category === f));
 ---
@@ -22,28 +23,43 @@ const used = filters.filter((f) => f === 'All' || works.some((w) => w.category =
   </div>
 
   <ul class="grid" data-work-grid>
-    {works.map((w, i) => {
-      const Tag = w.link ? 'a' : 'div';
-      return (
-        <li class="work-card" data-category={w.category} data-reveal style={`--d:${(i % 3) * 0.08}s`}>
-          <Tag class="work-card__inner" {...(w.link ? { href: w.link, target: '_blank', rel: 'noopener noreferrer' } : {})}>
-            <div class="work-card__frame">
-              <Media src={w.image} alt={`Still from ${w.title}`} label="FRAME GRAB" />
-              <span class="work-card__no mono">{w.no}</span>
-            </div>
-            <div class="work-card__row">
-              <h3 class="display">{w.title}</h3>
-              <span class="mono">{w.format}</span>
-            </div>
-            <p class="work-card__credit mono">{w.credit}</p>
-            <p class="work-card__text">{w.text}</p>
-          </Tag>
-        </li>
-      );
-    })}
+    {works.map((w, i) => (
+      <li class="work-card" data-category={w.category} data-reveal style={`--d:${(i % 3) * 0.08}s`}>
+        <button
+          type="button"
+          class="work-card__inner"
+          data-work-open={i}
+          aria-haspopup="dialog"
+          aria-label={`${w.title} — view project${w.embed ? ' and play video' : ''}`}
+        >
+          <div class="work-card__frame">
+            <Media src={w.image} alt="" label="FRAME GRAB" />
+            <span class="work-card__no mono">{w.no}</span>
+            <span class="work-card__hover mono" aria-hidden="true">
+              {w.embed ? (
+                <>
+                  <svg width="12" height="12" viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z" fill="currentColor" /></svg>
+                  Play
+                </>
+              ) : (
+                'View project'
+              )}
+            </span>
+          </div>
+          <div class="work-card__row">
+            <h3 class="display">{w.title}</h3>
+            <span class="mono">{w.format}</span>
+          </div>
+          <p class="work-card__credit mono">{w.credit}</p>
+          <p class="work-card__text">{w.text}</p>
+        </button>
+      </li>
+    ))}
   </ul>
   <p class="work__empty mono" hidden data-work-empty>No projects in this category yet.</p>
 </section>
+
+<WorkModal />
 
 <style>
   .work {
@@ -99,12 +115,16 @@ const used = filters.filter((f) => f === 'All' || works.some((w) => w.category =
   .work-card[hidden] {
     display: none;
   }
+  /* The whole card is one button */
   .work-card__inner {
     display: block;
+    width: 100%;
+    padding: 0;
+    border: 0;
+    background: none;
+    text-align: left;
     color: var(--text);
-  }
-  a.work-card__inner:hover {
-    color: var(--text);
+    cursor: pointer;
   }
   .work-card__frame {
     position: relative;
@@ -116,8 +136,9 @@ const used = filters.filter((f) => f === 'All' || works.some((w) => w.category =
   .work-card__frame :global(.ph) {
     transition: transform 1s var(--ease);
   }
-  .work-card:hover .work-card__frame :global(.media),
-  .work-card:hover .work-card__frame :global(.ph) {
+  .work-card__inner:hover .work-card__frame :global(.media),
+  .work-card__inner:hover .work-card__frame :global(.ph),
+  .work-card__inner:focus-visible .work-card__frame :global(.media) {
     transform: scale(1.05);
   }
   .work-card__no {
@@ -126,6 +147,36 @@ const used = filters.filter((f) => f === 'All' || works.some((w) => w.category =
     left: 12px;
     font-size: 10px;
     color: var(--accent);
+  }
+  .work-card__hover {
+    position: absolute;
+    right: 12px;
+    bottom: 12px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 12px;
+    background: var(--accent);
+    color: var(--bg);
+    font-size: 11px;
+    text-transform: uppercase;
+    opacity: 0;
+    transform: translateY(8px);
+    transition:
+      opacity 0.35s,
+      transform 0.35s var(--ease);
+  }
+  .work-card__inner:hover .work-card__hover,
+  .work-card__inner:focus-visible .work-card__hover {
+    opacity: 1;
+    transform: none;
+  }
+  /* Touch screens have no hover, so always show the badge */
+  @media (hover: none) {
+    .work-card__hover {
+      opacity: 1;
+      transform: none;
+    }
   }
   .work-card__row {
     display: flex;

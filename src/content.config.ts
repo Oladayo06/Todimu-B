@@ -8,8 +8,8 @@ export const categories = ['News', 'Process', 'Behind the Scenes', 'Craft & Trai
 const journal = defineCollection({
     loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/journal' }),
     schema: z.object({
-        title: z.string().max(90),
-        excerpt: z.string().max(220),
+        title: z.string().max(140),
+        excerpt: z.string().max(250),
         date: z.coerce.date(),
         updated: z.coerce.date().optional(),
         category: z.enum(categories),

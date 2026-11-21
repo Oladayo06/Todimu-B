@@ -1,6 +1,4 @@
 // ─────────────────────────────────────────────────────────────
-//  SITE CONTENT — every word on the home page lives here.
-//  Source: "Todimu Adegoke — Personal Website Content & Designer Handoff".
 //  Media paths point to /public/media. Leave a media field empty ('')
 //  and a labelled placeholder shows instead, so the layout holds.
 //  Lines marked  ⚠ CONFIRM  must be checked with Todimu before launch.
@@ -8,11 +6,11 @@
 
 export const site = {
     name: 'Todimu Adegoke',
-    shortRole: 'Filmmaker · Producer · Cinematographer',
+    shortRole: 'Film & TV Producer · Digital Creative',
     descriptor: 'Film & TV Producer | Cinematographer | Director | Editor | Development Executive',
     location: 'United Kingdom',
     url: 'https://todimuadegoke.com', // ⚠ CONFIRM final domain (also in astro.config.mjs + public/robots.txt)
-    email: 'adegoketee@gmail.com',
+    email: 'todimuadegoke@gmail.com',
     portfolio: 'https://linktr.ee/tothemu_portfolio',
     imdb: 'https://www.imdb.com/name/nm16424644/',
 
@@ -27,14 +25,14 @@ export const site = {
     shareImageAlt: 'Todimu Adegoke on a film production set operating a camera.',
 
     // Media — drop files in /public/media and fill these in
-    heroVideo: '', // e.g. '/media/hero-loop.mp4'  (muted 10–20s loop, under 4 MB)
-    heroPoster: '', // e.g. '/media/hero-poster.jpg' (first frame of the loop, 2.39:1)
-    portrait: '', // e.g. '/media/portrait.jpg'    (hero card, 4:5)
-    portraitBw: '', // e.g. '/media/portrait-bw.jpg' (Story section, black & white)
-    btsStill: '', // e.g. '/media/bts.jpg'         (Story section, small inset)
-    reelEmbed: '', // e.g. 'https://player.vimeo.com/video/000000000'
-    reelPoster: '', // e.g. '/media/reel-poster.jpg'
-    reelRuntime: '', // ⚠ CONFIRM — final runtime of the approved reel, e.g. '02:30'
+    heroVideo: '/media/hero-loop2.mp4', // e.g. '/media/hero-loop.mp4'  (muted 10–20s loop, under 4 MB)
+    heroPoster: '/media/hero-poster.jpg', // e.g. '/media/hero-poster.jpg' (first frame of the loop, 2.39:1)
+    portrait: '/media/portrait.png',  //e.g. '/media/portrait.png'    (hero card, 4:5)
+    portraitBw: '/media/portrait-bw.jpeg',  //e.g. '/media/portrait-bw.png' (Story section, black & white)
+    btsStill: '/media/bts.png', // e.g. '/media/bts.jpg'         (Story section, small inset)
+    reelEmbed: 'https://www.youtube-nocookie.com/embed/9sfiCV0DwVY', // e.g. 'https://player.vimeo.com/video/000000000'
+    reelPoster: '/media/reel-poster.jpg', // e.g. '/media/reel-poster.jpg'
+    reelRuntime: '02:00', // ⚠ CONFIRM — final runtime of the approved reel, e.g. '02:30'
 
     // Contact form: paste a Web3Forms access key to send enquiries by email.
     // Empty = the form opens the visitor's email app instead.
@@ -43,10 +41,11 @@ export const site = {
     // Socials — only add confirmed URLs. Empty ones are hidden automatically.
     socials: [
         { label: 'Portfolio', href: 'https://linktr.ee/tothemu_portfolio' },
-        { label: 'IMDb', href: 'https://www.imdb.com/name/nm16424644/' },
-        { label: 'LinkedIn', href: '' }, // ⚠ CONFIRM
-        { label: 'Instagram', href: '' }, // ⚠ CONFIRM
+        { label: 'IMDb', href: 'https://tr.ee/39bBwjQHxQ' },
+        { label: 'LinkedIn', href: 'https://www.linkedin.com/in/todimu-adegoke/' }, // ⚠ CONFIRM
+        { label: 'Instagram', href: 'https://www.instagram.com/tothemu/' },  // ⚠ CONFIRM
         { label: 'Vimeo', href: '' }, // ⚠ CONFIRM
+        { label: 'Youtube', href: 'https://tr.ee/YXNeJClb4s' },
     ],
 };
 
@@ -55,7 +54,7 @@ export const nav = [
     { no: '02', label: 'Selected Work', href: '/#work' },
     { no: '03', label: 'Story', href: '/#story' },
     { no: '04', label: 'Credits', href: '/#credits' },
-    { no: '05', label: 'Journal', href: '/journal/' },
+    { no: '05', label: 'Blog', href: '/journal/' },
 ];
 
 export const hero = {
@@ -65,7 +64,7 @@ export const hero = {
     titleAccent: 'rolls.',
     text: 'Film and television producer, cinematographer, director and editor. I develop stories, shape visual language and lead productions from the first idea through filming, post-production and final delivery. Across narrative film, television, documentary and branded content, my focus is work with a clear point of view and a human connection.',
     card: {
-        role: 'Producer · Cinematographer · Editor',
+        role: 'Film & TV Producer · Cinematographer · Editor · Development Executive',
         location: 'United Kingdom',
         status: 'Available for selected projects',
     },
@@ -122,7 +121,9 @@ export type Work = {
     credit: string;
     text: string;
     image: string; // approved still / key art only
-    link?: string; // optional: trailer, IMDb or Netflix page
+    embed?: string; // optional: YouTube/Vimeo EMBED link — plays inside the pop-up
+    videoUrl?: string; // optional: link to the full video (opens in a new tab)
+    videoLabel?: string; // optional: button text, default 'Watch full video'
 };
 
 export const works: Work[] = [
@@ -133,7 +134,10 @@ export const works: Work[] = [
         category: 'Feature Film',
         credit: 'Development Executive · Lead Writer',
         text: 'A feature film developed and written by Todimu, released as a Netflix Original. The film received an AMVCA 2025 nomination and reached Netflix Top 10 lists in multiple countries.',
-        image: '',
+        image: '/media/tokunbo.jpg',
+        embed: 'https://www.youtube-nocookie.com/embed/RSWLW7bzFrQ', // trailer, plays in the pop-up
+        videoUrl: 'https://www.youtube.com/watch?v=RSWLW7bzFrQ', // full film, opens in a new tab
+        videoLabel: 'Watch on Netflix',
     },
     {
         no: 'SC.02',
@@ -142,16 +146,22 @@ export const works: Work[] = [
         category: 'Television',
         credit: 'Writer · Director · Editor · Post-Production Supervisor',
         text: 'A television series for which Todimu shaped the writing and creative direction, directed the production, edited the episodes and supervised post-production.',
-        image: '',
+        image: '/media/unscripted.png',
+        //embed: 'https://www.youtube-nocookie.com/embed/videoID', // trailer, plays in the pop-up
+        videoUrl: 'https://www.youtube.com/watch?v=RSWLW7bzFrQ', // full film, opens in a new tab
+        videoLabel: 'Watch on Netflix',
     },
     {
         no: 'SC.03',
-        title: 'Sesame Square [NY]',
-        format: 'Educational Series',
+        title: 'OAO Masterclass',
+        format: 'Educational Series / Masterclass',
         category: 'Education',
         credit: 'Co-Director',
-        text: 'An educational series credit demonstrating experience in purposeful, audience-focused storytelling and collaborative direction.',
-        image: '',
+        text: 'An educational series credit demonstrating experience in purpose and building a six-figure childminding business.',
+        image: '/media/oao-masterclass.jpg',
+        embed: 'https://www.youtube-nocookie.com/embed/r2FbBIE7RJ0', // trailer, plays in the pop-up
+        videoUrl: 'https://www.youtube.com/watch?v=r2FbBIE7RJ0', // full film, opens in a new tab
+        videoLabel: 'Watch on Youtube',
     },
     {
         no: 'SC.04',
@@ -160,7 +170,10 @@ export const works: Work[] = [
         category: 'Documentary',
         credit: 'Producer · Director · Cinematographer · Editor',
         text: 'An advocacy film on which Todimu held creative and production responsibilities across the full filmmaking process.',
-        image: '',
+        image: '/media/kari.jpg',
+        embed: 'https://www.youtube-nocookie.com/embed/9sfiCV0DwVY', // trailer, plays in the pop-up
+        videoUrl: 'https://www.youtube.com/watch?v=9sfiCV0DwVY', // full film, opens in a new tab
+        videoLabel: 'Watch on Youtube',
     },
     {
         no: 'SC.05',
@@ -169,16 +182,22 @@ export const works: Work[] = [
         category: 'Documentary',
         credit: 'Producer · Cinematographer · Editor',
         text: 'A documentary project produced, shot and edited by Todimu, reflecting his work in documentary and community-focused storytelling.',
-        image: '',
+        image: '/media/tfpaw.png',
+        embed: 'https://www.youtube-nocookie.com/embed/pvSx5a6u9M4', // trailer, plays in the pop-up
+        videoUrl: 'https://www.youtube.com/watch?app=desktop&v=pvSx5a6u9M4', // full film, opens in a new tab
+        videoLabel: 'Watch on Youtube',
     },
     {
         no: 'SC.06',
-        title: 'The Bid',
-        format: 'Film / Screen Project', // ⚠ CONFIRM exact format
+        title: 'COVID Commercial',
+        format: 'Motion Graphics / Editorial / Screen Project', // ⚠ CONFIRM exact format
         category: 'Branded / Digital', // ⚠ CONFIRM category once the format is known
         credit: 'Producer · Editor',
-        text: 'A screen project for which Todimu was credited as producer and editor.',
-        image: '',
+        text: 'A screen project during the covid19 pandemic, for which Todimu was credited as producer and editor.',
+        image: '/media/covid19.png',
+        //embed: 'https://www.youtube-nocookie.com/embed/RSWLW7bzFrQ', // trailer, plays in the pop-up
+        videoUrl: 'https://www.youtube.com/@Tothemu/featured', // full film, opens in a new tab
+        videoLabel: 'Watch on Youtube',
     },
 ];
 
@@ -201,28 +220,27 @@ export const story = {
 };
 
 // ── ACT IV — CREDITS ────────────────────────────────────────
-// Leave year/director as '' until confirmed. If every row is empty,
-// that column is hidden automatically.
+
 export const filmography = [
-    { year: '', title: 'Tokunbo', director: '', format: 'Feature Film / Netflix Original', role: 'Development Executive · Lead Writer' },
-    { year: '', title: 'Unscripted', director: '', format: 'Television Series', role: 'Writer · Director · Editor · Post-Production Supervisor' },
-    { year: '', title: 'Sesame Square [NY]', director: '', format: 'Educational Series', role: 'Co-Director' },
-    { year: '', title: 'Kari', director: '', format: 'Advocacy Film', role: 'Producer · Director · Cinematographer · Editor' },
-    { year: '', title: 'TFPAW Documentary', director: '', format: 'Documentary', role: 'Producer · Cinematographer · Editor' },
-    { year: '', title: 'The Bid', director: '', format: 'Screen Project', role: 'Producer · Editor' },
-    { year: '', title: 'Exhale', director: '', format: 'Europe–African Co-production', role: 'Lead Writer' },
-    { year: '', title: 'The Brunt', director: '', format: 'Screen Project', role: 'Director · Editor · Cinematographer' },
-    { year: '', title: 'Makoko', director: '', format: 'Feature in Development (Sozo Films)', role: 'Co-Writer' },
-    { year: '', title: 'ThePelumiAlabi Series', director: '', format: 'Series', role: 'Director · Cinematographer · Editor' }, // ⚠ CONFIRM spelling
-    { year: '', title: 'My 18th Birthday', director: '', format: 'Screen Project', role: 'Director · Editor · Producer' },
+    { year: '2024', title: 'Tokunbo', director: '', format: 'Feature Film / Netflix Original', role: 'Development Executive · Lead Writer' },
+    { year: '2023', title: 'Unscripted', director: '', format: 'Television Series', role: 'Writer · Director · Editor · Post-Production Supervisor' },
+    { year: '2022', title: 'Sesame Square [NY]', director: '', format: 'Educational Series', role: 'Co-Director' },
+    { year: '2021', title: 'Kari', director: '', format: 'Advocacy Film', role: 'Producer · Director · Cinematographer · Editor' },
+    { year: '2020', title: 'TFPAW Documentary', director: '', format: 'Documentary', role: 'Producer · Cinematographer · Editor' },
+    { year: '2019', title: 'The Bid', director: '', format: 'Screen Project', role: 'Producer · Editor' },
+    { year: '2028', title: 'Exhale', director: '', format: 'Europe–African Co-production', role: 'Lead Writer' },
+    { year: '2018', title: 'The Brunt', director: '', format: 'Screen Project', role: 'Director · Editor · Cinematographer' },
+    { year: '2027', title: 'Makoko', director: '', format: 'Feature in Development (Sozo Films)', role: 'Co-Writer' },
+    { year: '2019', title: 'ThePelumiAlabi Series', director: '', format: 'Series', role: 'Director · Cinematographer · Editor' }, // ⚠ CONFIRM spelling
+    { year: '2020', title: 'My 18th Birthday', director: '', format: 'Screen Project', role: 'Director · Editor · Producer' },
 ];
 
 // `show: false` keeps an item off the site until it is confirmed.
 export const recognition = [
-    { label: 'Exceptional Talent', title: 'UK Global Talent', text: 'Endorsed under the Exceptional Talent category for Film and Television (BFI / Arts Council England).', show: true },
-    { label: 'Selected Producer', title: 'Berlinale 2026 — EFM Producer’s Toolbox', text: 'One of 35 global producers selected for the European Film Market Producer’s Toolbox Programme, Germany.', show: true },
+    { label: 'Exceptional Talent', title: 'UK Global Talent', text: 'Endorsed under the Exceptional Talent category for Film and Television (PACT / Arts Council England).', show: true },
+    { label: 'Selected Producer', title: 'Berlinale 2026 — EFM Producer’s Toolbox', text: 'One of 35 producers selected globally for the European Film Market Producer’s Toolbox Programme, Germany.', show: true },
     { label: 'Nominee', title: 'AMVCA 2025 — Tokunbo', text: 'Africa Magic Viewers’ Choice Awards nomination for the Netflix Original.', show: true },
-    { label: 'Netflix Top 10', title: 'Tokunbo', text: 'Reached Netflix Top 10 lists in multiple countries.', show: true },
+    { label: 'Netflix Global Top 10', title: 'Tokunbo', text: 'Reached Netflix global Top 10 lists in multiple countries.', show: true },
     { label: 'Selected Filmmaker', title: 'U.S. Embassy × Catalyst Story Institute', text: 'Global Storytelling Initiative, 2021.', show: true },
     { label: 'Speaker', title: 'Nigerian International Film Summit', text: 'Next Generation Filmmakers Panel, 2021.', show: true },
     { label: '2026', title: 'Toronto International Film Festival', text: 'Confirm the exact nature of participation before publishing.', show: false }, // ⚠ CONFIRM
@@ -233,13 +251,13 @@ export const training = [
     { year: '2022', title: 'USC School of Cinematic Arts × Netflix × KAP', text: 'Advanced Cinema Editing, under Oscar-winning editor Doug Blush' },
     { year: '2021', title: 'NIFS FilmBiz Hub', text: 'Business of Film' },
     { year: '2021', title: 'Next-Gen Cohort', text: 'Film Production Standards' },
-    { year: '2020', title: 'Post with Niyi Akinmolayan', text: 'Post-Production: Editing and Colour Grading' },
+    { year: '2020', title: 'Post with Niyi Akinmolayan (Anthill studio)', text: 'Post-Production: Editing and Colour Grading' },
     { year: '2017', title: 'Mastershots Film Academy', text: 'Cinematography, Editing and Directing' },
-    { year: '', title: 'Anthill Studios', text: 'Post-production training' },
-    { year: '', title: 'Catalyst Story Institute + U.S. Embassy Fellowship', text: 'Story Development' },
-    { year: '', title: 'MCWCO 2.0 Filmmaker Residency', text: 'Film and TV Production' },
-    { year: '', title: 'Teesside University, United Kingdom', text: 'MSc Computer Science' },
-    { year: '', title: 'University of Ilorin, Nigeria', text: 'BEng Computer Engineering' },
+    //{ year: '', title: 'Anthill Studios', text: 'Post-production training' },
+    { year: '2021', title: 'Catalyst Story Institute + U.S. Embassy Fellowship', text: 'Story Development' },
+    { year: '2021', title: 'MCWCO 2.0 Filmmaker Residency', text: 'Film and TV Production' },
+    { year: '2024', title: 'Teesside University, United Kingdom', text: 'MSc Computer Science' },
+    { year: '2019', title: 'University of Ilorin, Nigeria', text: 'BEng Computer Engineering' },
 ];
 
 // ── SERVICES + KIT ──────────────────────────────────────────
