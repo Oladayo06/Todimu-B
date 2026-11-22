@@ -36,7 +36,7 @@ export const site = {
 
     // Contact form: paste a Web3Forms access key to send enquiries by email.
     // Empty = the form opens the visitor's email app instead.
-    web3formsKey: '',
+    web3formsKey: 'b7e25a8b-f769-43f0-a725-469dbd0b371b',
 
     // Socials — only add confirmed URLs. Empty ones are hidden automatically.
     socials: [
