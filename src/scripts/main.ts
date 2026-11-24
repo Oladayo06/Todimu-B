@@ -249,6 +249,10 @@ function initForm() {
         }
 
         const data = new FormData(form);
+        if (!data.get('h-captcha-response')) {
+            status.textContent = 'Please tick the box to confirm you are human.';
+            return;
+        }
         if (data.get('botcheck')) return; // spam bot
 
         const key = form.dataset.key;

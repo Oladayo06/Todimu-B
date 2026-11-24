@@ -1,19 +1,19 @@
 ---
 // Self-hosted fonts: no Google Fonts request, faster first paint
-import '@fontsource/anton/latin-400.css';
-import '@fontsource-variable/inter/wght.css';
-import '@fontsource-variable/jetbrains-mono/wght.css';
-import '../styles/global.css';
-import { site } from '../data/site';
-import Nav from '../components/Nav.astro';
-import Footer from '../components/Footer.astro';
+import "@fontsource/anton/latin-400.css";
+import "@fontsource-variable/inter/wght.css";
+import "@fontsource-variable/jetbrains-mono/wght.css";
+import "../styles/global.css";
+import { site } from "../data/site";
+import Nav from "../components/Nav.astro";
+import Footer from "../components/Footer.astro";
 
 interface Props {
   title?: string;
   description?: string;
   image?: string;
   imageAlt?: string;
-  type?: 'website' | 'article';
+  type?: "website" | "article";
   jsonLd?: Record<string, unknown>;
   published?: Date;
 }
@@ -23,7 +23,7 @@ const {
   description = site.seoDescription,
   image = site.shareImage,
   imageAlt = site.shareImageAlt,
-  type = 'website',
+  type = "website",
   jsonLd,
   published,
 } = Astro.props;
@@ -31,18 +31,18 @@ const {
 const base = Astro.site ?? site.url;
 const canonical = new URL(Astro.url.pathname, base).href;
 const ogImage = new URL(image || site.shareImage, base).href;
-const isHome = Astro.url.pathname === '/';
+const isHome = Astro.url.pathname === "/";
 const ogTitle = isHome ? site.shareTitle : title;
 const ogDescription = isHome ? site.shareDescription : description;
 
 const person = {
-  '@context': 'https://schema.org',
-  '@type': 'Person',
+  "@context": "https://schema.org",
+  "@type": "Person",
   name: site.name,
-  jobTitle: 'Film & TV Producer, Cinematographer, Director and Editor',
+  jobTitle: "Film & TV Producer, Cinematographer, Director and Editor",
   url: site.url,
   email: `mailto:${site.email}`,
-  address: { '@type': 'PostalAddress', addressCountry: 'GB' },
+  address: { "@type": "PostalAddress", addressCountry: "GB" },
   sameAs: site.socials.filter((s) => s.href).map((s) => s.href),
 };
 ---
@@ -52,12 +52,19 @@ const person = {
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <script is:inline>document.documentElement.classList.replace('no-js', 'js');</script>
+    <script is:inline>
+      document.documentElement.classList.replace("no-js", "js");
+    </script>
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="alternate" type="application/rss+xml" title={`${site.name} — Journal`} href="/journal/rss.xml" />
+    <link
+      rel="alternate"
+      type="application/rss+xml"
+      title={`${site.name} — Journal`}
+      href="/journal/rss.xml"
+    />
     <link rel="sitemap" href="/sitemap-index.xml" />
     <meta name="theme-color" content="#0A0908" />
     <meta name="generator" content={Astro.generator} />
@@ -69,23 +76,40 @@ const person = {
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={ogImage} />
     <meta property="og:image:alt" content={imageAlt} />
-    {published && <meta property="article:published_time" content={published.toISOString()} />}
+    {published && (
+      <meta
+        property="article:published_time"
+        content={published.toISOString()}
+      />
+    )}
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={ogTitle} />
     <meta name="twitter:description" content={ogDescription} />
     <meta name="twitter:image" content={ogImage} />
 
-    <script type="application/ld+json" set:html={JSON.stringify(jsonLd ?? person)} />
+    <script
+      type="application/ld+json"
+      set:html={JSON.stringify(jsonLd ?? person)}
+    />
   </head>
   <body>
-    <a class="skip-link" href="#main">Skip to content</a>
+    <a class="skip-link" href="#main">
+      Skip to content
+    </a>
     <Nav />
     <main id="main">
       <slot />
     </main>
     <Footer />
     <script>
-      import '../scripts/main';
+      import "../scripts/main";
     </script>
+
+    <script
+      src="https://web3forms.com/client/script.js"
+      async
+      defer
+      is:inline
+    ></script>
   </body>
 </html>
