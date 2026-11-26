@@ -10,7 +10,7 @@ export const site = {
     descriptor: 'Film & TV Producer | Cinematographer | Director | Editor | Development Executive',
     location: 'United Kingdom',
     url: 'https://todimuadegoke.com', // ⚠ CONFIRM final domain (also in astro.config.mjs + public/robots.txt)
-    email: 'todimuadegoke@gmail.com',
+    email: 'todimu@xclusivefilmworks.com',
     portfolio: 'https://linktr.ee/tothemu_portfolio',
     imdb: 'https://www.imdb.com/name/nm16424644/',
 
