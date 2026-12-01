@@ -2,7 +2,7 @@
 title: Post title (max 90 characters)
 excerpt: One or two sentences shown on cards and in search results (max 220 characters).
 date: 2026-12-01
-category: Behind the Scenes   # News | Process | Behind the Scenes | Craft & Training
+category: Behind the Scenes   # News | Interviews | Behind the Scenes | Craft & Training
 tags: [Tag one, Tag two]
 cover: /media/journal/your-image.jpg
 coverAlt: Describe the image for screen readers

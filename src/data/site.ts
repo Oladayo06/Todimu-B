@@ -11,7 +11,7 @@ export const site = {
     location: 'United Kingdom',
     url: 'https://todimuadegoke.com', // ⚠ CONFIRM final domain (also in astro.config.mjs + public/robots.txt)
     email: 'todimu@xclusivefilmworks.com',
-    portfolio: 'https://linktr.ee/tothemu_portfolio',
+    linktree: 'https://linktr.ee/tothemu_portfolio',
     imdb: 'https://www.imdb.com/name/nm16424644/',
 
     // SEO (from the handoff document)
@@ -32,7 +32,7 @@ export const site = {
     btsStill: '/media/bts.png', // e.g. '/media/bts.jpg'         (Story section, small inset)
     reelEmbed: 'https://www.youtube-nocookie.com/embed/9sfiCV0DwVY', // e.g. 'https://player.vimeo.com/video/000000000'
     reelPoster: '/media/reel-poster.jpg', // e.g. '/media/reel-poster.jpg'
-    reelRuntime: '02:00', // ⚠ CONFIRM — final runtime of the approved reel, e.g. '02:30'
+    reelRuntime: '01:47', // ⚠ CONFIRM — final runtime of the approved reel, e.g. '02:30'
 
     // Contact form: paste a Web3Forms access key to send enquiries by email.
     // Empty = the form opens the visitor's email app instead.
@@ -40,7 +40,7 @@ export const site = {
 
     // Socials — only add confirmed URLs. Empty ones are hidden automatically.
     socials: [
-        { label: 'Portfolio', href: 'https://linktr.ee/tothemu_portfolio' },
+        { label: 'Linktree', href: 'https://linktr.ee/tothemu_portfolio' },
         { label: 'IMDb', href: 'https://tr.ee/39bBwjQHxQ' },
         { label: 'LinkedIn', href: 'https://www.linkedin.com/in/todimu-adegoke/' }, // ⚠ CONFIRM
         { label: 'Instagram', href: 'https://www.instagram.com/tothemu/' },  // ⚠ CONFIRM
@@ -63,6 +63,7 @@ export const hero = {
     titleLines: ['The story', 'starts before', 'the camera'],
     titleAccent: 'rolls.',
     text: 'Film and television producer, cinematographer, director and editor. I develop stories, shape visual language and lead productions from the first idea through filming, post-production and final delivery. Across narrative film, television, documentary and branded content, my focus is work with a clear point of view and a human connection.',
+    textShort: 'Film and television producer, cinematographer, director and editor. I develop stories, shape visual language and lead productions from the first idea to final delivery.',
     card: {
         role: 'Film & TV Producer · Cinematographer · Editor · Development Executive',
         location: 'United Kingdom',
@@ -205,11 +206,11 @@ export const works: Work[] = [
 export const story = {
     headline: 'The filmmaker behind the frame.',
     paragraphs: [
-        'Todimu Adegoke is a Film and TV Producer, Cinematographer, Editor and Development Executive whose work spans feature films, television, documentaries, educational productions, branded campaigns and digital content. Since beginning his professional career in 2016, he has worked across the full screen-production process — developing ideas, writing scripts and treatments, producing and directing projects, operating camera, shaping edits and overseeing post-production through final delivery.',
-        'His approach is grounded in story and collaboration. Whether developing a feature screenplay, producing a documentary, directing a television project or creating content for a brand, he looks for the human detail that gives the work meaning and the visual language that helps an audience connect with it.',
-        'As Development Executive and Lead Writer on TOKUNBO, a Netflix Original, he helped take a story from development and screenplay through to a global streaming release. His work on UNSCRIPTED brought together writing, directing, editing and post-production supervision. Across other projects, he has created educational and advocacy content, led multi-camera studio and live-event productions, and worked with creative teams and NGO stakeholders to deliver stories with clear audience and advocacy goals.',
-        'He is trained in Advanced Cinema Editing at the University of Southern California’s School of Cinematic Arts through its partnership with Netflix, under Oscar-winning editor Doug Blush. His further training includes post-production with Niyi Akinmolayan, post-production training at Anthill Studios, story development through the Catalyst Story Institute and U.S. Embassy fellowship, and film production and business programmes.',
-        'Todimu is endorsed under the UK Global Talent route in the Exceptional Talent category for his work in Film and Television. He was selected as one of 35 global producers for the Berlinale 2026 European Film Market Producer’s Toolbox and was also selected for the U.S. Embassy x Catalyst Story Institute Global Storytelling Initiative in 2021.',
+        'I (Todimu Adegoke) am a Film and TV Producer, Cinematographer, Editor and Development Executive whose work spans feature films, television, documentaries, educational productions, branded campaigns and digital content. Since beginning his professional career in 2016, I have worked across the full screen-production process — developing ideas, writing scripts and treatments, producing and directing projects, operating camera, shaping edits and overseeing post-production through final delivery.',
+        'My approach is grounded in story and collaboration. Whether developing a feature screenplay, producing a documentary, directing a television project or creating content for a brand, I look for the human detail that gives the work meaning and the visual language that helps an audience connect with it.',
+        'As Development Executive and Lead Writer on TOKUNBO, a Netflix Original, I helped take a story from development and screenplay through to a global streaming release. My work on UNSCRIPTED brought together writing, directing, editing and post-production supervision. Across other projects, I have created educational and advocacy content, led multi-camera studio and live-event productions, and worked with creative teams and NGO stakeholders to deliver stories with clear audience and advocacy goals.',
+        'I was trained in Advanced Cinema Editing at the University of Southern California’s School of Cinematic Arts through its partnership with Netflix, under Oscar-winning editor Doug Blush. My further training includes post-production with Niyi Akinmolayan, post-production training at Anthill Studios, story development through the Catalyst Story Institute and U.S. Embassy fellowship, and film production and business programmes.',
+        'Furthermore, I am is endorsed under the UK Global Talent route in the Exceptional Talent category for his work in Film and Television. I was selected as one of 35 global producers for the Berlinale 2026 European Film Market Producer’s Toolbox and was also selected for the U.S. Embassy x Catalyst Story Institute Global Storytelling Initiative in 2021.',
     ],
     caption: 'Behind the frame: developing the idea, building the image and bringing the production together.',
     stats: [
@@ -231,7 +232,7 @@ export const filmography = [
     { year: '2028', title: 'Exhale', director: '', format: 'Europe–African Co-production', role: 'Lead Writer' },
     { year: '2018', title: 'The Brunt', director: '', format: 'Screen Project', role: 'Director · Editor · Cinematographer' },
     { year: '2027', title: 'Makoko', director: '', format: 'Feature in Development (Sozo Films)', role: 'Co-Writer' },
-    { year: '2019', title: 'ThePelumiAlabi Series', director: '', format: 'Series', role: 'Director · Cinematographer · Editor' }, // ⚠ CONFIRM spelling
+    { year: '2027', title: 'Creepy Crisp', director: '', format: 'Short', role: 'Director · Cinematographer · Producer' }, // ⚠ CONFIRM spelling
     { year: '2020', title: 'My 18th Birthday', director: '', format: 'Screen Project', role: 'Director · Editor · Producer' },
 ];
 
@@ -260,12 +261,12 @@ export const training = [
     { year: '2019', title: 'University of Ilorin, Nigeria', text: 'BEng Computer Engineering' },
 ];
 
-// ── SERVICES + KIT ──────────────────────────────────────────
+// ── SERVICES + KIT──────────────────────────────────────────
 export const services = [
-    { title: 'Film & Television Production', text: 'From development and planning to production and delivery. Producing narrative films, television programmes and screen projects with attention to story, people, resources and execution.' },
-    { title: 'Cinematography & Directing', text: 'Visual storytelling shaped through camera, lighting, composition and direction. Single-camera and multi-camera production for narrative, documentary, studio and live-event work.' },
-    { title: 'Editing & Post-Production', text: 'Story-led editing, post-production supervision and finishing. From footage organisation and editorial structure to colour, motion graphics, versioning and platform-ready delivery.' },
-    { title: 'Documentary & Social-Impact Storytelling', text: 'Human-centred stories that bring people, communities and issues into focus. Documentary, advocacy, educational and NGO-related content developed with sensitivity and purpose.' },
+    { title: 'Film & Television Production', text: 'Development to delivery. Producing films and TV with care for story, people and execution.' },
+    { title: 'Cinematography & Directing', text: 'Visual storytelling through light, lens and frame. Single and multi-camera for film, documentary, studio and live events.' },
+    { title: 'Editing & Post-Production', text: 'Story-led editing and finishing. From raw footage to platform-ready final cut.' },
+    { title: 'Documentary & Social-Impact Storytelling', text: 'Human stories that bring people and issues into focus. Documentary, advocacy and NGO work, made with care and purpose.' },
     { title: 'Branded & Digital Content', text: 'Promotional campaigns, branded films, podcasts and social-first content adapted for television, web and digital platforms.' },
 ];
 
@@ -316,10 +317,10 @@ export const contact = {
 export const heroStory = {
     image: '/media/hero-poster.jpg', // chapter 00 — behind the main headline
     chapters: [
-        { no: '01', label: 'Production', title: 'Production', text: 'From development and planning to production and delivery.', image: '/media/hero1.jpg' },
-        { no: '02', label: 'Cinematography', title: 'Cinematography', text: 'Visual storytelling shaped through camera, lighting, composition and direction.', image: '/media/hero3.png' },
-        { no: '03', label: 'Editing', title: 'Editing', text: 'Story-led editing, post-production supervision and finishing.', image: '/media/hero2.jpg' },
-        { no: '04', label: 'Delivery', title: 'Final frame', text: 'From the first idea to the final frame, Todimu brings story, image and execution together.', image: '/media/hero4.jpg' },
+        { no: '01', label: 'Production', title: 'Film & Tv', text: 'From development and planning to production and delivery.', image: '/media/hero1c.jpg' },
+        { no: '02', label: 'Cinematographer', title: 'Digital creative', text: 'Visual storytelling shaped through camera, lighting, composition and direction.', image: '/media/hero3.png' },
+        { no: '03', label: 'DNA', title: 'DNA', text: 'Story-led editing, post-production supervision and finishing.', image: '/media/hero2.jpg' },
+        { no: '04', label: 'Delivery', title: 'Final frame', text: 'From the first idea to the final frame, Todimu brings story, image and execution together.', image: '/media/hero4c.jpg' },
     ],
 };
 

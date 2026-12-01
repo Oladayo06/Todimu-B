@@ -9,7 +9,7 @@ const used = [...new Set(posts.map((p) => p.data.category))];
 ---
 
 <Base
-  title={`Journal — ${site.name}`}
+  title={`Blog — ${site.name}`}
   description="Notes on story, production, editing and life on set from filmmaker Todimu Adegoke."
 >
   <JournalIndex posts={posts} usedCategories={used} />

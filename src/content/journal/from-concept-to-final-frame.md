@@ -2,8 +2,8 @@
 title: From concept to final frame
 excerpt: Why I work across development, producing, cinematography and the edit — and how that connected view keeps a story’s intention intact.
 date: 2026-01-15
-category: Process
-tags: [Process, Producing, Editing]
+category: Behind the Scenes
+tags: [BTS, Producing, Editing]
 cover: '/media/journal/concept.jpg'
 coverAlt: ''
 ---

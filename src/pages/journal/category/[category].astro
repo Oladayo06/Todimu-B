@@ -17,6 +17,6 @@ export async function getStaticPaths() {
 const { name, posts, used } = Astro.props as { name: string; posts: Post[]; used: string[] };
 ---
 
-<Base title={`${name} — Journal — ${site.name}`} description={`${name} entries from the journal of filmmaker ${site.name}.`}>
+<Base title={`${name} — Blog — ${site.name}`} description={`${name} entries from the blog of filmmaker ${site.name}.`}>
   <JournalIndex posts={posts} active={name} usedCategories={used} />
 </Base>

@@ -2,7 +2,7 @@
 title: A Story in Full Control How filmmaker Todimu Adegoke wrote, directed and produced Kari
 excerpt: For filmmaker Todimu Adegoke, storytelling is more than art, it’s purpose in motion. As a writer, director, producer and advocate for the next generation...
 date: 2021-10-05
-category: News
+category: Interviews
 tags: [Drama, Thriller, Cinematography]
 cover: '/media/journal/how-kari.jpg'
 coverAlt: 'Portrait of Todimu'

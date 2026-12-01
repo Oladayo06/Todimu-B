@@ -16,14 +16,14 @@ const tabs = categories.filter((c) => usedCategories.includes(c));
 
 <section class="journal section container">
   <header class="journal__head">
-    <p class="eyebrow">Behind the frame — Journal</p>
-    <h1 class="display journal__title">{active ?? 'Journal'}</h1>
+    <p class="eyebrow">Behind the frame — Blog</p>
+    <h1 class="display journal__title">{active ?? 'Blog'}</h1>
     <p class="lead journal__intro">
-      Notes on story, production, the edit and life on set — news, process and behind-the-scenes from current work.
+      Notes on story, production, the edit and life on set — news, interviews and behind-the-scenes from current work.
     </p>
   </header>
 
-  <nav class="journal__tabs mono" aria-label="Journal categories">
+  <nav class="journal__tabs mono" aria-label="Blog categories">
     <a href="/journal/" aria-current={!active ? 'page' : undefined}>All</a>
     {tabs.map((c) => (
       <a href={`/journal/category/${categorySlug(c)}/`} aria-current={active === c ? 'page' : undefined}>{c}</a>

@@ -1,5 +1,5 @@
 ---
-import { site, nav } from '../data/site';
+import { site, nav } from "../data/site";
 const path = Astro.url.pathname;
 ---
 
@@ -14,16 +14,33 @@ const path = Astro.url.pathname;
 
   <nav class="nav__links mono" aria-label="Primary">
     {nav.map((item) => (
-      <a href={item.href} aria-current={path.startsWith('/journal') && item.href === '/journal/' ? 'page' : undefined}>
+      <a
+        href={item.href}
+        aria-current={
+          path.startsWith("/journal") && item.href === "/journal/"
+            ? "page"
+            : undefined
+        }
+      >
         {item.no} {item.label}
       </a>
     ))}
   </nav>
 
-  <a href="/#contact" class="btn btn--outline-accent nav__cta">Start a project</a>
+  <a href="/#contact" class="btn btn--outline-accent nav__cta">
+    Start a project
+  </a>
 
-  <button class="nav__burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Open menu" data-menu-toggle>
-    <span></span><span></span>
+  <button
+    class="nav__burger"
+    type="button"
+    aria-expanded="false"
+    aria-controls="menu"
+    aria-label="Open menu"
+    data-menu-toggle
+  >
+    <span></span>
+    <span></span>
   </button>
 </header>
 
@@ -32,13 +49,22 @@ const path = Astro.url.pathname;
     <ol>
       {nav.map((item) => (
         <li>
-          <a href={item.href} data-menu-link><span class="mono">{item.no}</span>{item.label}</a>
+          <a href={item.href} data-menu-link>
+            <span class="mono">{item.no}</span>
+            {item.label}
+          </a>
         </li>
       ))}
-      <li><a href="/#contact" data-menu-link><span class="mono">06</span>Contact</a></li>
+      <li>
+        <a href="/#contact" data-menu-link>
+          <span class="mono">06</span>Contact
+        </a>
+      </li>
     </ol>
   </nav>
-  <a class="menu__mail mono" href={`mailto:${site.email}`}>{site.email}</a>
+  <a class="menu__mail mono" href={`mailto:${site.email}`}>
+    {site.email}
+  </a>
 </div>
 
 <style>
@@ -98,7 +124,7 @@ const path = Astro.url.pathname;
     color: var(--text-2);
   }
   .nav__links a::after {
-    content: '';
+    content: "";
     position: absolute;
     left: 0;
     right: 0;
@@ -110,12 +136,12 @@ const path = Astro.url.pathname;
     transition: transform 0.4s var(--ease);
   }
   .nav__links a:hover,
-  .nav__links a[aria-current='page'],
+  .nav__links a[aria-current="page"],
   .nav__links a.is-active {
     color: var(--text);
   }
   .nav__links a:hover::after,
-  .nav__links a[aria-current='page']::after,
+  .nav__links a[aria-current="page"]::after,
   .nav__links a.is-active::after {
     transform: scaleX(1);
     transform-origin: left;
@@ -146,10 +172,10 @@ const path = Astro.url.pathname;
   .nav__burger span:last-child {
     top: 27px;
   }
-  .nav__burger[aria-expanded='true'] span:first-child {
+  .nav__burger[aria-expanded="true"] span:first-child {
     transform: translateY(4px) rotate(45deg);
   }
-  .nav__burger[aria-expanded='true'] span:last-child {
+  .nav__burger[aria-expanded="true"] span:last-child {
     transform: translateY(-4px) rotate(-45deg);
   }
 
@@ -212,9 +238,30 @@ const path = Astro.url.pathname;
       display: block;
     }
   }
+  /* Phones: keep the role under the name, just smaller */
   @media (max-width: 520px) {
+    .nav {
+      flex-wrap: nowrap;
+      gap: 12px;
+      padding-block: 20px;
+    }
+    .nav__brand,
+    .nav__text {
+      min-width: 0;
+    }
+    .nav__burger {
+      flex-shrink: 0;
+    }
+    .nav__name {
+      font-size: 19px;
+      letter-spacing: 1.5px;
+    }
     .nav__role {
-      display: none;
+      font-size: 9px;
+      letter-spacing: 0.6px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
   }
 </style>

@@ -3,7 +3,7 @@ import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 
-export const categories = ['News', 'Process', 'Behind the Scenes', 'Craft & Training'] as const;
+export const categories = ['News', 'Interviews', 'Behind the Scenes', 'Craft & Training'] as const;
 
 const journal = defineCollection({
     loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/journal' }),
