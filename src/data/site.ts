@@ -27,7 +27,7 @@ export const site = {
     // Media — drop files in /public/media and fill these in
     heroVideo: '/media/hero-loop2.mp4', // e.g. '/media/hero-loop.mp4'  (muted 10–20s loop, under 4 MB)
     heroPoster: '/media/hero-poster.jpg', // e.g. '/media/hero-poster.jpg' (first frame of the loop, 2.39:1)
-    portrait: '/media/portrait.png',  //e.g. '/media/portrait.png'    (hero card, 4:5)
+    portrait: '/media/portrait2.jpeg',  //e.g. '/media/portrait.png'    (hero card, 4:5)
     portraitBw: '/media/portrait-bw.jpeg',  //e.g. '/media/portrait-bw.png' (Story section, black & white)
     btsStill: '/media/bts.png', // e.g. '/media/bts.jpg'         (Story section, small inset)
     reelEmbed: 'https://www.youtube-nocookie.com/embed/9sfiCV0DwVY', // e.g. 'https://player.vimeo.com/video/000000000'
@@ -303,4 +303,48 @@ export const contact = {
     cta: 'Send a project brief',
     projectTypes: ['Feature film', 'Television', 'Documentary', 'Branded / digital content', 'Education / NGO', 'Other'],
     success: 'Thank you for reaching out. Your project enquiry has been received.',
+};
+
+// ─────────────────────────────────────────────────────────────
+//  VISUAL UPGRADE — hero scroll story, gallery marquee, Vision 3D
+// ─────────────────────────────────────────────────────────────
+
+// HERO SCROLL STORY
+// Each chapter has its own picture. As the text changes on scroll,
+// the picture behind it cross-fades to the next one.
+// Leave an image '' and a placeholder glow shows instead.
+export const heroStory = {
+    image: '/media/hero-poster.jpg', // chapter 00 — behind the main headline
+    chapters: [
+        { no: '01', label: 'Production', title: 'Production', text: 'From development and planning to production and delivery.', image: '/media/hero1.jpg' },
+        { no: '02', label: 'Cinematography', title: 'Cinematography', text: 'Visual storytelling shaped through camera, lighting, composition and direction.', image: '/media/hero3.png' },
+        { no: '03', label: 'Editing', title: 'Editing', text: 'Story-led editing, post-production supervision and finishing.', image: '/media/hero2.jpg' },
+        { no: '04', label: 'Delivery', title: 'Final frame', text: 'From the first idea to the final frame, Todimu brings story, image and execution together.', image: '/media/hero4.jpg' },
+    ],
+};
+
+// GALLERY MARQUEE — stills that drift under the hero. Add or remove freely.
+export const gallery = [
+    { src: '/media/marquee1.jpg', caption: 'gallery' },
+    { src: '/media/marquee2.jpg', caption: 'gallery' },
+    { src: '/media/marquee3.jpg', caption: 'gallery' },
+    { src: '/media/marquee4.jpg', caption: 'gallery' },
+    { src: '/media/marquee5.jpg', caption: 'gallery' },
+    { src: '/media/marquee6.jpg', caption: 'gallery' },
+    { src: '/media/marquee7.jpg', caption: 'gallery' },
+    { src: '/media/marquee8.jpg', caption: 'gallery' },
+    { src: '/media/marquee9.jpg', caption: 'gallery' },
+    { src: '/media/marquee10.jpg', caption: 'gallery' },
+];
+
+// VISION — one photo per principle, shown on hover (same order as vision.principles)
+export const principleImages = ['/media/principle1.jpg', '/media/principle2.jpg', '/media/principle3.jpg'];
+
+// VISION TURNTABLE — real photos of a camera turning, played by scroll.
+// Put the frames in /public/media/turntable/ named frame-01.webp, frame-02.webp, …
+// and set `count` to how many there are. count: 0 = use the 3D camera built in code.
+export const turntable = {
+    folder: '/media/turntable/',
+    count: 61,
+    ext: 'webp',
 };

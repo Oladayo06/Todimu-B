@@ -1,100 +1,410 @@
 ---
-import { site, vision, reel } from '../data/site';
-import Media from './Media.astro';
+// ACT I — VISION (off-white) with a fixed 3D camera rig that turns as each
+// principle scrolls past, and a photo that follows the cursor on hover.
+// Followed by the showreel module (dark, unchanged).
+import { site, vision, reel, principleImages, turntable } from "../data/site";
+import Media from "./Media.astro";
+const steps = vision.principles.map((p, i) => ({
+  ...p,
+  image: principleImages[i] ?? "",
+}));
 ---
 
-<section class="vision section container" id="vision" data-section>
-  <p class="eyebrow vision__eyebrow">Act I — Vision</p>
-  <div class="vision__grid">
-    <div class="vision__left">
-      <h2 class="h2" data-reveal>{vision.headline} <span class="vision__muted">{vision.headlineMuted}</span></h2>
-      <p class="lead vision__text" data-reveal style="--d:.1s">{vision.text}</p>
+<section class="vision" id="vision" data-section>
+  <div class="container vision__inner">
+    <p class="vision__eyebrow mono">Act I — Vision</p>
+    <div class="vision__head">
+      <h2 class="h2" data-reveal>
+        {vision.headline}{" "}
+        <span class="vision__muted">{vision.headlineMuted}</span>
+      </h2>
+      <p class="vision__text" data-reveal style="--d:.1s">
+        {vision.text}
+      </p>
     </div>
-    <ol class="principles">
-      {vision.principles.map((p, i) => (
-        <li data-reveal style={`--d:${i * 0.1}s`}>
-          <span class="mono accent">{String(i + 1).padStart(2, '0')}</span>
-          <div>
-            <h3>{p.title}</h3>
-            <p>{p.text}</p>
+
+    <div class="vision__grid">
+      <ol class="steps" data-vision-steps>
+        {steps.map((p, i) => (
+          <li
+            class:list={["step", { "is-active": i === 0 }]}
+            data-step={i}
+            data-image={p.image}
+          >
+            <div class="step__card">
+              <span class="step__no mono">
+                {String(i + 1).padStart(2, "0")}
+              </span>
+              <div>
+                <h3 class="step__title display">{p.title}</h3>
+                <p class="step__text">{p.text}</p>
+                <div class="step__photo">
+                  <Media src={p.image} alt="" label="PRINCIPLE PHOTO" />
+                </div>
+              </div>
+            </div>
+          </li>
+        ))}
+      </ol>
+
+      <div class="stage" aria-hidden="true">
+        <div class="stage__panel">
+          <div
+            class="stage__canvas"
+            data-vision-canvas
+            data-tt-folder={turntable.folder}
+            data-tt-count={turntable.count}
+            data-tt-ext={turntable.ext}
+          ></div>
+          <span class="stage__corner mono">CAM A · 2.39:1</span>
+          <div class="stage__foot">
+            <div class="stage__dots">
+              {steps.map((_, i) => (
+                <i class:list={[{ "is-on": i === 0 }]} />
+              ))}
+            </div>
+            <p class="stage__count mono" data-vision-count>
+              Principle 1 of {steps.length}
+            </p>
+            <p class="stage__title display" data-vision-title>
+              {steps[0]?.title}
+            </p>
           </div>
-        </li>
-      ))}
-    </ol>
+        </div>
+      </div>
+    </div>
   </div>
+
+  <!-- Hover photo that follows the cursor (desktop) -->
+  <div class="preview" data-vision-preview aria-hidden="true">
+    {steps.map((p, i) => (
+      <div class="preview__img" data-preview={i}>
+        <Media src={p.image} alt="" label={`PHOTO · ${p.title}`} />
+      </div>
+    ))}
+  </div>
+  <script
+    type="application/json"
+    data-vision-titles
+    set:html={JSON.stringify(steps.map((s) => s.title))}
+  />
 </section>
 
 <section class="reel container--wide" id="reel" aria-labelledby="reel-title">
   <div class="reel__head container">
     <p class="eyebrow">{reel.label}</p>
-    <h2 class="h2" id="reel-title">{reel.title}</h2>
+    <h2 class="h2" id="reel-title">
+      {reel.title}
+    </h2>
     <p class="reel__caption">{reel.caption}</p>
   </div>
   <div class="reel__player" data-reel={site.reelEmbed || undefined}>
     <div class="reel__poster" aria-hidden="true">
       <Media src={site.reelPoster} label="SHOWREEL — Vimeo / YouTube embed" />
     </div>
-    <button type="button" class="reel__play" aria-label="Play showreel" data-reel-play>
-      <svg width="34" height="34" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8z" fill="currentColor"></path></svg>
+    <button
+      type="button"
+      class="reel__play"
+      aria-label="Play showreel"
+      data-reel-play
+    >
+      <svg width="34" height="34" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M7 4l13 8-13 8z" fill="currentColor"></path>
+      </svg>
     </button>
     <div class="reel__meta mono">
       <span>Showreel {new Date().getFullYear()}</span>
-      <span>{site.reelRuntime ? `${site.reelRuntime} · Sound on` : 'Sound on'}</span>
+      <span>
+        {site.reelRuntime ? `${site.reelRuntime} · Sound on` : "Sound on"}
+      </span>
     </div>
   </div>
 </section>
 
 <style>
+  /* ── Off-white palette for this section only ── */
   .vision {
-    border-top: 1px solid var(--line);
+    --paper: #ece6db;
+    --paper-2: #f4efe6;
+    --ink: #14110e;
+    --ink-2: #4a4239;
+    --ink-3: #8a8073;
+    --rule: rgba(20, 17, 14, 0.14);
+    --accent-ink: #a84500; /* darker orange: readable on off-white */
+    position: relative;
+    background: var(--paper);
+    color: var(--ink);
+  }
+  .vision__inner {
+    padding-block: var(--section);
   }
   .vision__eyebrow {
-    margin-bottom: 48px;
+    margin: 0 0 40px;
+    font-size: 12px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--accent-ink);
   }
-  .vision__grid {
+  .vision__head {
     display: flex;
     flex-wrap: wrap;
-    gap: 64px;
+    gap: 32px 64px;
+    align-items: flex-end;
+    margin-bottom: 72px;
   }
-  .vision__left {
-    flex: 1 1 520px;
+  .vision__head .h2 {
+    flex: 1 1 560px;
   }
   .vision__muted {
-    color: var(--faint);
+    color: var(--ink-3);
   }
   .vision__text {
-    margin: 32px 0 0;
-    max-width: 560px;
-    color: var(--muted);
+    flex: 1 1 340px;
+    margin: 0;
+    font-size: 17px;
+    line-height: 1.7;
+    color: var(--ink-2);
   }
-  .principles {
-    flex: 1 1 380px;
+
+  /* ── Grid: steps left, fixed 3D panel right ── */
+  .vision__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+    gap: 48px;
+    align-items: start;
+  }
+  .steps {
     list-style: none;
     margin: 0;
     padding: 0;
-    display: flex;
-    flex-direction: column;
-    gap: 32px;
   }
-  .principles li {
+  .step {
+    min-height: 38vh; /* scroll room so the camera has time to turn */
+    display: flex;
+    align-items: center;
+  }
+  .step:last-child {
+    min-height: 34vh;
+  }
+  .step__card {
+    position: relative;
     display: flex;
     gap: 20px;
-    padding-top: 20px;
-    border-top: 1px solid var(--line-2);
+    width: 100%;
+    padding: 28px;
+    background: var(--paper-2);
+    border: 1px solid var(--rule);
+    opacity: 0.45;
+    transform: scale(0.97);
+    transition:
+      opacity 0.6s var(--ease),
+      transform 0.6s var(--ease),
+      box-shadow 0.6s var(--ease),
+      border-color 0.6s;
+    cursor: default;
   }
-  .principles h3 {
-    margin: 0 0 8px;
-    font-size: 18px;
-    font-weight: 600;
+  .step.is-active .step__card {
+    opacity: 1;
+    transform: none;
+    border-color: rgba(204, 85, 0, 0.45);
+    box-shadow: 0 30px 60px -30px rgba(20, 17, 14, 0.35);
   }
-  .principles p {
-    margin: 0;
-    color: var(--muted);
-    line-height: 1.6;
+  .step__card::before {
+    content: "";
+    position: absolute;
+    left: -1px;
+    top: -1px;
+    bottom: -1px;
+    width: 3px;
+    background: var(--accent);
+    transform: scaleY(0);
+    transform-origin: top;
+    transition: transform 0.6s var(--ease);
+  }
+  .step.is-active .step__card::before {
+    transform: scaleY(1);
+  }
+  .step__no {
+    flex: none;
+    font-size: 40px;
+    line-height: 1;
+    color: var(--accent-ink);
+  }
+  .step__title {
+    font-size: clamp(28px, 3vw, 40px);
+    line-height: 1;
+  }
+  .step__text {
+    margin: 14px 0 0;
+    color: var(--ink-2);
+    line-height: 1.7;
+  }
+  /* Inline photo: only on touch screens (no hover there) */
+  .step__photo {
+    display: none;
+    margin-top: 18px;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
   }
 
+  .stage {
+    position: sticky;
+    top: max(24px, calc(50vh - 300px));
+  }
+  .stage__panel {
+    position: relative;
+    height: min(600px, calc(100vh - 48px));
+    overflow: hidden;
+    background:
+      radial-gradient(
+        ellipse at 50% 35%,
+        rgba(204, 85, 0, 0.16),
+        transparent 60%
+      ),
+      linear-gradient(180deg, #1a1511, #0a0908 75%);
+    box-shadow: 0 40px 80px -30px rgba(20, 17, 14, 0.55);
+  }
+  .stage__canvas {
+    position: absolute;
+    inset: 0;
+  }
+  .stage__canvas :global(canvas) {
+    display: block;
+    width: 100% !important;
+    height: 100% !important;
+  }
+  .stage__corner {
+    position: absolute;
+    top: 18px;
+    left: 20px;
+    font-size: 10px;
+    letter-spacing: 1px;
+    color: var(--dim);
+  }
+  .stage__foot {
+    position: absolute;
+    left: 24px;
+    right: 24px;
+    bottom: 22px;
+    color: var(--text);
+  }
+  .stage__dots {
+    display: flex;
+    align-items: center;
+    margin-bottom: 14px;
+  }
+  .stage__dots i {
+    flex: 1;
+    height: 1px;
+    background: rgba(237, 230, 218, 0.2);
+    position: relative;
+    transition: background 0.5s;
+  }
+  .stage__dots i::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: -4px;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #0a0908;
+    border: 1px solid rgba(237, 230, 218, 0.4);
+    transition:
+      background 0.5s,
+      border-color 0.5s;
+  }
+  .stage__dots i.is-on {
+    background: var(--accent);
+  }
+  .stage__dots i.is-on::before {
+    background: var(--accent);
+    border-color: var(--accent);
+  }
+  .stage__count {
+    margin: 0;
+    font-size: 11px;
+    color: var(--muted);
+    text-transform: uppercase;
+  }
+  .stage__title {
+    margin: 4px 0 0;
+    font-size: clamp(24px, 2.4vw, 34px);
+  }
+
+  /* ── Hover photo following the cursor ── */
+  .preview {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 40;
+    width: 280px;
+    aspect-ratio: 4 / 3;
+    pointer-events: none;
+    opacity: 0;
+    transform: translate3d(-50%, -50%, 0) scale(0.85);
+    transition:
+      opacity 0.35s var(--ease),
+      scale 0.35s var(--ease);
+    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.35);
+    overflow: hidden;
+  }
+  .preview.is-on {
+    opacity: 1;
+    scale: 1.18;
+  }
+  .preview__img {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .preview__img.is-on {
+    opacity: 1;
+  }
+  .preview__img :global(.ph) {
+    background-color: #2a211a;
+  }
+
+  /* ── Tablets & phones: panel on top, cards below ── */
+  @media (max-width: 900px) {
+    .vision__grid {
+      grid-template-columns: 1fr;
+      gap: 0;
+    }
+    .stage {
+      order: -1;
+      top: 12px;
+      z-index: 2;
+    }
+    .stage__panel {
+      height: 42vh;
+      min-height: 280px;
+    }
+    .step {
+      min-height: 0;
+      padding-block: 24px;
+    }
+    .step:first-child {
+      padding-top: 40px;
+    }
+    .step:last-child {
+      min-height: 0;
+      padding-bottom: 20vh;
+    }
+  }
+  @media (hover: none), (max-width: 900px) {
+    .step__photo {
+      display: block;
+    }
+    .preview {
+      display: none;
+    }
+  }
+
+  /* ── Showreel module (unchanged) ── */
   .reel {
-    padding-bottom: var(--section);
+    padding-block: var(--section);
   }
   .reel__head {
     margin-bottom: 40px;
@@ -121,7 +431,11 @@ import Media from './Media.astro';
     justify-content: flex-start;
     padding: 24px;
     background-color: #120e0b;
-    background-image: repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.015) 0 1px, transparent 1px 6px);
+    background-image: repeating-linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.015) 0 1px,
+      transparent 1px 6px
+    );
   }
   .reel__play {
     position: absolute;

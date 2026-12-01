@@ -1,0 +1,135 @@
+---
+// GALLERY MARQUEE — a row of stills that drifts left and stops on hover.
+// Pure CSS: no JavaScript. Edit the list in `gallery` in site.ts.
+import { gallery } from "../data/site";
+import Media from "./Media.astro";
+
+// ~4s per still keeps the speed the same however many stills you add
+const seconds = Math.max(20, gallery.length * 4);
+---
+
+<section class="gallery" aria-label="Gallery">
+    <div class="gallery__track" style={`--dur:${seconds}s`}>
+        {[0, 1].map((copy) => (
+            <ul
+                class="gallery__group"
+                aria-hidden={copy === 1 ? "true" : undefined}
+            >
+                {gallery.map((g, i) => (
+                    <li class="gallery__item">
+                        <figure>
+                            <div class="gallery__frame">
+                                <Media
+                                    src={g.src}
+                                    alt={copy === 0 ? g.caption : ""}
+                                    label="GALLERY STILL"
+                                />
+                                <span class="gallery__no mono">
+                                    FR.{String(i + 1).padStart(2, "0")}
+                                </span>
+                            </div>
+                            <figcaption class="mono">{g.caption}</figcaption>
+                        </figure>
+                    </li>
+                ))}
+            </ul>
+        ))}
+    </div>
+</section>
+
+<style>
+    .gallery {
+        overflow: hidden;
+        padding-block: 8px 80px;
+        /* Soft fade at both edges */
+        mask-image: linear-gradient(
+            90deg,
+            transparent,
+            #000 6%,
+            #000 94%,
+            transparent
+        );
+        -webkit-mask-image: linear-gradient(
+            90deg,
+            transparent,
+            #000 6%,
+            #000 94%,
+            transparent
+        );
+    }
+    .gallery__track {
+        display: flex;
+        width: max-content;
+        animation: gallery-scroll var(--dur) linear infinite;
+    }
+    /* Stop while the pointer (or keyboard focus) is on the row */
+    .gallery:hover .gallery__track,
+    .gallery:focus-within .gallery__track {
+        animation-play-state: paused;
+    }
+    .gallery__group {
+        display: flex;
+        gap: 16px;
+        margin: 0;
+        padding: 0 16px 0 0;
+        list-style: none;
+    }
+    .gallery__item figure {
+        margin: 0;
+    }
+    .gallery__frame {
+        position: relative;
+        width: clamp(240px, 26vw, 380px);
+        aspect-ratio: 2.39 / 1;
+        overflow: hidden;
+        background: var(--surface);
+    }
+    .gallery__frame :global(.media),
+    .gallery__frame :global(.ph) {
+        filter: grayscale(0.6) brightness(0.75);
+        transition:
+            filter 0.5s var(--ease),
+            transform 0.8s var(--ease);
+    }
+    .gallery__item:hover .gallery__frame :global(.media),
+    .gallery__item:hover .gallery__frame :global(.ph) {
+        filter: none;
+        transform: scale(1.06);
+    }
+    .gallery__no {
+        position: absolute;
+        top: 8px;
+        left: 10px;
+        font-size: 10px;
+        color: var(--accent);
+    }
+    figcaption {
+        margin-top: 10px;
+        font-size: 11px;
+        letter-spacing: 1px;
+        color: var(--dim);
+        text-transform: uppercase;
+        opacity: 0.6;
+        transition:
+            opacity 0.3s,
+            color 0.3s;
+    }
+    .gallery__item:hover figcaption {
+        opacity: 1;
+        color: var(--text);
+    }
+    @keyframes gallery-scroll {
+        to {
+            transform: translateX(-50%);
+        }
+    }
+    /* Reduced motion: no drift, swipe/scroll sideways instead */
+    @media (prefers-reduced-motion: reduce) {
+        .gallery {
+            overflow-x: auto;
+        }
+        .gallery__track {
+            animation: none;
+        }
+    }
+</style>

@@ -1,62 +1,169 @@
 ---
-import { site, hero } from '../data/site';
-import Media from './Media.astro';
-const heroSrc = site.heroVideo || site.heroPoster;
+// HERO — scroll story. The frame stays pinned while scrolling plays through
+// chapter 00 (the headline) and chapters 01–05 from heroStory in site.ts.
+// Each chapter has its own picture, which cross-fades in with its text.
+import { site, hero, heroStory } from "../data/site";
+import Media from "./Media.astro";
+
+const chapters = heroStory.chapters;
+const slides = [heroStory.image, ...chapters.map((c) => c.image)];
+const total = chapters.length + 1;
+// Placeholder glows sit in a different spot for each chapter
+const glow = ["78% 30%", "20% 35%", "80% 70%", "30% 75%", "65% 25%", "50% 55%"];
 ---
 
-<section class="hero container--wide" id="top" aria-label="Introduction">
-  <div class="hero__letterbox">
-    <div class="hero__frame">
-      <div class="hero__media" aria-hidden="true">
-        {heroSrc ? <Media src={heroSrc} poster={site.heroPoster} eager /> : <div class="hero__glow" />}
-      </div>
-      <div class="hero__shade" aria-hidden="true"></div>
-
-      <span class="hero__label mono">[ {hero.label} ]</span>
-      <span class="hero__tc mono" aria-hidden="true" data-timecode>TC 00:00:00:00</span>
-
-      <div class="hero__copy">
-        <p class="eyebrow hero__arc">{hero.arc}</p>
-        <h1 class="hero__title display">
-          {hero.titleLines.map((line) => (<>{line}<br /></>))}
-          <span class="accent">{hero.titleAccent}</span>
-        </h1>
-        <p class="hero__text">{hero.text}</p>
-        <div class="hero__ctas">
-          <a href="#reel" class="btn btn--accent">
-            <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4l14 8-14 8z" fill="currentColor"></path></svg>
-            Watch showreel
-          </a>
-          <a href="#work" class="btn">Explore selected work</a>
+<section
+  class="hero container--wide"
+  id="top"
+  aria-label="Introduction"
+  data-hero-story
+>
+  <div class="hero__pin" data-hero-pin>
+    <div class="hero__letterbox">
+      <div class="hero__frame">
+        <div class="hero__media" aria-hidden="true">
+          {slides.map((src, i) => (
+            <div
+              class:list={["hero__slide", { "is-active": i === 0 }]}
+              data-slide={i}
+            >
+              {src ? (
+                <img
+                  src={src}
+                  alt=""
+                  loading={i === 0 ? "eager" : "lazy"}
+                  fetchpriority={i === 0 ? "high" : "auto"}
+                  decoding="async"
+                />
+              ) : (
+                <div class="hero__glow" style={`--at:${glow[i % glow.length]}`}>
+                  <span class="mono">
+                    [ HERO STILL — {String(i).padStart(2, "0")} ]
+                  </span>
+                </div>
+              )}
+            </div>
+          ))}
         </div>
-      </div>
-    </div>
+        <div class="hero__shade" aria-hidden="true"></div>
 
-    <aside class="card" aria-label="Profile">
-      <div class="card__img">
-        <Media src={site.portrait} alt={site.shareImageAlt} label="PORTRAIT — on set, holding camera" eager />
+        <span class="hero__label mono">[ {hero.label} ]</span>
+        <span class="hero__tc mono" aria-hidden="true" data-timecode>
+          TC 00:00:00:00
+        </span>
+
+        <!-- Chapter 00: the original hero -->
+        <div class="hero__copy chapter is-active" data-chapter="0">
+          <p class="eyebrow hero__arc">{hero.arc}</p>
+          <h1 class="hero__title display">
+            {hero.titleLines.map((line) => (
+              <>
+                {line}
+                <br />
+              </>
+            ))}
+            <span class="accent">{hero.titleAccent}</span>
+          </h1>
+          <p class="hero__text">{hero.text}</p>
+          <div class="hero__ctas">
+            <a href="#reel" class="btn btn--accent">
+              <svg
+                width="14"
+                height="14"
+                viewBox="0 0 24 24"
+                aria-hidden="true"
+              >
+                <path d="M6 4l14 8-14 8z" fill="currentColor"></path>
+              </svg>
+              Watch showreel
+            </a>
+            <a href="#work" class="btn">
+              Explore selected work
+            </a>
+          </div>
+        </div>
+
+        <!-- Chapters 01–05 -->
+        {chapters.map((c, i) => (
+          <div
+            class:list={[
+              "chapter",
+              "chapter--panel",
+              i % 2 ? "chapter--right" : "chapter--left",
+            ]}
+            data-chapter={i + 1}
+            aria-hidden="true"
+          >
+            <p class="eyebrow">
+              {c.no} — {c.label}
+            </p>
+            <p class="chapter__title display">{c.title}</p>
+            <p class="chapter__text">{c.text}</p>
+          </div>
+        ))}
+
+        <div class="hero__hud mono" aria-hidden="true">
+          <span class="hero__count">
+            <span class="accent" data-hero-no>
+              00
+            </span>{" "}
+            <span data-hero-label>The story</span>
+          </span>
+          <span class="hero__ticks">
+            {Array.from({ length: total }, (_, i) => (
+              <i class:list={[{ "is-on": i === 0 }]} />
+            ))}
+          </span>
+        </div>
+        <button type="button" class="hero__skip mono" data-hero-skip>
+          Skip the story ↓
+        </button>
       </div>
-      <div class="card__row">
-        <div>
+
+      <aside class="card" aria-label="Profile" data-hero-card>
+        <div class="card__img">
+          <Media
+            src={site.portrait}
+            alt={site.shareImageAlt}
+            label="PORTRAIT — on set, holding camera"
+            eager
+          />
+        </div>
+        <div class="card__row">
           <p class="card__name display">{site.name}</p>
           <p class="card__meta mono">{hero.card.role}</p>
           <p class="card__meta mono">{hero.card.location}</p>
         </div>
-      </div>
-      <span class="card__status mono"><i aria-hidden="true"></i>{hero.card.status}</span>
-    </aside>
+        <span class="card__status mono">
+          <i aria-hidden="true"></i>
+          {hero.card.status}
+        </span>
+      </aside>
+    </div>
+
+    <ul class="hero__strip mono" aria-label="What I do">
+      {hero.strip.map((s) => (
+        <li>{s}</li>
+      ))}
+      <li aria-hidden="true">Scroll ↓</li>
+    </ul>
   </div>
 
-  <ul class="hero__strip mono" aria-label="What I do">
-    {hero.strip.map((s) => <li>{s}</li>)}
-    <li aria-hidden="true">Scroll ↓</li>
-  </ul>
+  <!-- Chapter labels for the HUD (read by hero-story.ts) -->
+  <script
+    type="application/json"
+    data-hero-labels
+    set:html={JSON.stringify(["The story", ...chapters.map((c) => c.label)])}
+  />
 </section>
 
 <style>
   .hero {
     position: relative;
-    padding-bottom: 80px;
+    padding-bottom: 32px;
+  }
+  .hero__pin {
+    background: var(--bg);
   }
   .hero__letterbox {
     position: relative;
@@ -71,24 +178,75 @@ const heroSrc = site.heroVideo || site.heroPoster;
     padding: 56px;
     overflow: hidden;
     background: var(--frame);
-    background-image: repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.02) 0 2px, transparent 2px 14px);
+    background-image: repeating-linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.02) 0 2px,
+      transparent 2px 14px
+    );
+  }
+  /* While the story is pinned, the frame fills the screen height */
+  :global(html.hero-story) .hero__frame {
+    height: calc(100svh - 112px - 52px);
+    min-height: 480px;
   }
   .hero__media {
     position: absolute;
     inset: 0;
   }
+  /* Picture stack: the active one fades in and slowly drifts (Ken Burns) */
+  .hero__slide {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transform: scale(1.1);
+    transition:
+      opacity 1.2s var(--ease),
+      transform 7s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .hero__slide.is-active {
+    opacity: 1;
+    transform: scale(1);
+  }
+  .hero__slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
   .hero__glow {
     width: 100%;
     height: 100%;
     background:
-      radial-gradient(ellipse at 78% 30%, rgba(204, 85, 0, 0.22), transparent 55%),
-      radial-gradient(ellipse at 10% 90%, rgba(204, 85, 0, 0.08), transparent 50%);
-    animation: drift 16s ease-in-out infinite alternate;
+      radial-gradient(
+        ellipse at var(--at, 78% 30%),
+        rgba(204, 85, 0, 0.26),
+        transparent 55%
+      ),
+      radial-gradient(
+        ellipse at 10% 90%,
+        rgba(204, 85, 0, 0.08),
+        transparent 50%
+      ),
+      var(--frame);
+  }
+  .hero__glow span {
+    position: absolute;
+    top: 48px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 10px;
+    letter-spacing: 1px;
+    color: var(--faint);
+    white-space: nowrap;
   }
   .hero__shade {
     position: absolute;
     inset: 0;
-    background: linear-gradient(to top, rgba(10, 9, 8, 0.85), rgba(10, 9, 8, 0.2) 55%, transparent);
+    background: linear-gradient(
+      to top,
+      rgba(10, 9, 8, 0.85),
+      rgba(10, 9, 8, 0.2) 55%,
+      transparent
+    );
   }
   .hero__label,
   .hero__tc {
@@ -109,9 +267,60 @@ const heroSrc = site.heroVideo || site.heroPoster;
     color: var(--text);
     font-variant-numeric: tabular-nums;
   }
-  .hero__copy {
+
+  /* ── Chapters ── */
+  .chapter {
     position: relative;
     z-index: 2;
+    transition:
+      opacity 0.8s var(--ease),
+      transform 0.8s var(--ease),
+      filter 0.8s var(--ease);
+  }
+  .chapter--panel {
+    position: absolute;
+    bottom: 96px;
+    max-width: 520px;
+    opacity: 0;
+    transform: translateY(40px);
+    filter: blur(6px);
+    pointer-events: none;
+  }
+  .chapter--left {
+    left: 56px;
+  }
+  .chapter--right {
+    right: 56px;
+    text-align: right;
+  }
+  .chapter.is-active {
+    opacity: 1;
+    transform: none;
+    filter: none;
+    pointer-events: auto;
+  }
+  .hero__copy:not(.is-active) {
+    opacity: 0;
+    transform: translateY(-40px);
+    filter: blur(6px);
+    pointer-events: none;
+  }
+  .chapter__title {
+    margin: 0;
+    font-size: clamp(44px, 6vw, 96px);
+    line-height: 0.92;
+  }
+  .chapter__text {
+    margin: 20px 0 0;
+    font-size: 18px;
+    line-height: 1.6;
+    color: var(--text-2);
+  }
+  .chapter--right .chapter__text {
+    margin-left: auto;
+  }
+
+  .hero__copy {
     max-width: 820px;
   }
   .hero__arc {
@@ -129,6 +338,35 @@ const heroSrc = site.heroVideo || site.heroPoster;
     line-height: 1.6;
     color: var(--text-2);
   }
+  /* Story mode: size the headline to the screen height so it always fits */
+  :global(html.hero-story) .hero__title {
+    font-size: clamp(44px, min(7.4vw, 10.5vh), 124px);
+  }
+  :global(html.hero-story) .hero__frame {
+    padding-top: 64px;
+    padding-bottom: 72px;
+  }
+  /* The strip below already lists the arc, so hide it during the story */
+  :global(html.hero-story) .hero__arc {
+    display: none;
+  }
+  /* Shorter screens (most laptops): tighten chapter 00 so it fits the frame */
+  @media (max-height: 880px) {
+    :global(html.hero-story) .hero__title {
+      font-size: clamp(40px, min(6.6vw, 9vh), 110px);
+    }
+    :global(html.hero-story) .hero__text {
+      margin-top: 18px;
+      font-size: 15px;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    :global(html.hero-story) .hero__ctas {
+      margin-top: 20px;
+    }
+  }
   .hero__ctas {
     display: flex;
     flex-wrap: wrap;
@@ -139,7 +377,67 @@ const heroSrc = site.heroVideo || site.heroPoster;
     min-height: 52px;
   }
 
-  /* Floating portrait card */
+  /* ── HUD: chapter counter, ticks, skip ── */
+  .hero__hud,
+  .hero__skip {
+    display: none;
+  }
+  :global(html.hero-story) .hero__hud {
+    position: absolute;
+    left: 24px;
+    right: 24px;
+    bottom: 22px;
+    z-index: 3;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    font-size: 12px;
+    color: var(--text-2);
+    text-transform: uppercase;
+    pointer-events: none;
+  }
+  .hero__count .accent {
+    font-size: 22px;
+    margin-right: 6px;
+  }
+  .hero__ticks {
+    display: flex;
+    gap: 6px;
+  }
+  .hero__ticks i {
+    width: 22px;
+    height: 2px;
+    background: rgba(237, 230, 218, 0.25);
+    transition: background 0.4s;
+  }
+  .hero__ticks i.is-on {
+    background: var(--accent);
+  }
+  :global(html.hero-story) .hero__skip {
+    display: block;
+    position: absolute;
+    left: 50%;
+    bottom: 14px;
+    z-index: 3;
+    transform: translateX(-50%);
+    min-height: 40px;
+    padding: 0 16px;
+    border: 1px solid var(--line-4);
+    background: rgba(10, 9, 8, 0.5);
+    color: var(--text-2);
+    font-size: 11px;
+    text-transform: uppercase;
+    transition:
+      color 0.3s,
+      border-color 0.3s;
+  }
+  .hero__skip:hover {
+    color: var(--text);
+    border-color: var(--accent);
+  }
+
+  /* ── Floating portrait card ── */
   .card {
     position: absolute;
     right: 64px;
@@ -151,19 +449,34 @@ const heroSrc = site.heroVideo || site.heroPoster;
     border: 1px solid var(--line-3);
     transform: rotate(3deg);
     box-shadow: 0 40px 80px rgba(0, 0, 0, 0.6);
-    transition: transform 0.6s var(--ease);
+    transition:
+      transform 0.8s var(--ease),
+      opacity 0.6s var(--ease);
   }
   .card:hover {
     transform: rotate(0deg) translateY(-6px);
+  }
+  .card.is-away {
+    opacity: 0;
+    transform: rotate(8deg) translateY(-60px);
+    pointer-events: none;
   }
   .card__img {
     height: 330px;
     background: #2a211a;
     overflow: hidden;
   }
+  :global(html.hero-story) .card__img {
+    height: min(330px, calc(100svh - 420px));
+    min-height: 200px;
+  }
   .card__img :global(.ph) {
     background-color: #2a211a;
-    background-image: repeating-linear-gradient(45deg, rgba(204, 85, 0, 0.08) 0 2px, transparent 2px 12px);
+    background-image: repeating-linear-gradient(
+      45deg,
+      rgba(204, 85, 0, 0.08) 0 2px,
+      transparent 2px 12px
+    );
   }
   .card__row {
     margin-top: 14px;
@@ -213,11 +526,6 @@ const heroSrc = site.heroVideo || site.heroPoster;
     text-transform: uppercase;
   }
 
-  @keyframes drift {
-    to {
-      transform: scale(1.12) translate(-3%, 2%);
-    }
-  }
   @keyframes pulse {
     50% {
       opacity: 0.3;
@@ -225,24 +533,57 @@ const heroSrc = site.heroVideo || site.heroPoster;
   }
 
   @media (max-width: 1180px) {
-    .hero__frame {
-      padding-right: 360px;
+    .hero__copy {
+      padding-right: 320px;
     }
   }
   @media (max-width: 900px) {
     .hero__letterbox {
-      padding-block: 32px;
+      padding-block: 24px;
     }
     .hero__frame {
-      min-height: 0;
-      padding: 72px 24px 32px;
+      min-height: 560px;
+      padding: 64px 20px 72px;
+    }
+    :global(html.hero-story) .hero__frame {
+      height: calc(100svh - 48px - 44px);
+      min-height: 460px;
+    }
+    .hero__copy {
+      padding-right: 0;
     }
     .hero__label {
-      right: 24px;
+      right: 20px;
+      left: 20px;
     }
     .hero__tc {
       display: none;
     }
+    .hero__title {
+      font-size: clamp(44px, 12vw, 64px);
+    }
+    .hero__text {
+      font-size: 15px;
+      display: -webkit-box;
+      -webkit-line-clamp: 4;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .chapter--panel,
+    .chapter--left,
+    .chapter--right {
+      left: 20px;
+      right: 20px;
+      bottom: 88px;
+      text-align: left;
+    }
+    .chapter--right .chapter__text {
+      margin-left: 0;
+    }
+    .chapter__text {
+      font-size: 16px;
+    }
+    /* Without the story (reduced motion), the card sits under the frame */
     .card {
       position: relative;
       right: auto;
@@ -255,6 +596,32 @@ const heroSrc = site.heroVideo || site.heroPoster;
     .card__img {
       height: auto;
       aspect-ratio: 4 / 5;
+    }
+    /* No room for the card or strip on phones while the story runs */
+    :global(html.hero-story) .card,
+    :global(html.hero-story) .hero__strip {
+      display: none;
+    }
+    :global(html.hero-story) .hero__hud {
+      left: 20px;
+      right: 20px;
+      bottom: 24px;
+    }
+    /* Phones: skip button moves to the top-right, out of the way of the buttons */
+    :global(html.hero-story) .hero__skip {
+      top: 52px;
+      bottom: auto;
+      left: auto;
+      right: 20px;
+      transform: none;
+    }
+    .hero__ctas .btn {
+      min-height: 46px;
+      padding: 0 18px;
+      font-size: 12px;
+    }
+    .hero__ticks i {
+      width: 12px;
     }
   }
 </style>

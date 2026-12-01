@@ -1,5 +1,7 @@
 // Client-side behaviour. No framework, no libraries — about 3 KB once minified.
 // Each function exits quietly when its element isn't on the page.
+import { initHeroStory } from './hero-story';
+import { initVision } from './vision-scroll';
 
 const $ = <T extends Element = HTMLElement>(sel: string, root: ParentNode = document) =>
     root.querySelector<T>(sel);
@@ -314,3 +316,5 @@ initReel();
 initTimecode();
 initForm();
 initShare();
+initHeroStory();
+initVision();
